@@ -1,0 +1,22 @@
+pluginManagement {
+    plugins {
+        id 'com.android.application' version '8.7.3'
+    }
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "FishBowl Mobile"
+include ':app'
+// Explicitly bind the Android application module to the app/ directory.
+// This prevents Gradle from treating the repository root as the app module.
+project(':app').projectDir = file('app')

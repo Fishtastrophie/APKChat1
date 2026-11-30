@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.fishbowl.mobile'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.fishbowl.mobiletesters"
+        minSdk 24
+        // 34 on purpose: keeps the classic "window sits below the status bar"
+        // behaviour and lets the keyboard resize the chat (adjustResize) on every Android version.
+        targetSdk 34
+        versionCode 12
+        versionName "2.1"
+
+        // Same Firebase project the 1.5 APK used (Auth + Realtime Database).
+        buildConfigField "String", "FIREBASE_API_KEY",     "\"AIzaSyBa_OqlOXJRiukXuZ817j4l3ZmDDBhKK0U\""
+        buildConfigField "String", "FIREBASE_APP_ID",      "\"1:580565876930:android:8bdfe2a5b6827bee04bb5b\""
+        buildConfigField "String", "FIREBASE_PROJECT_ID",  "\"fishbowl-chat\""
+        buildConfigField "String", "FIREBASE_DATABASE_URL","\"https://fishbowl-chat-default-rtdb.firebaseio.com\""
+        buildConfigField "String", "FIREBASE_STORAGE_BUCKET", "\"fishbowl-chat.firebasestorage.app\""
+        buildConfigField "String", "FIREBASE_SENDER_ID",   "\"580565876930\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-database'
+    implementation 'com.google.firebase:firebase-storage'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+}
